@@ -55,7 +55,7 @@ jobs:
           fi
 
       - name: Install Dependencies
-        run: brew install make ldid
+        run: brew install make ldid || { brew link --overwrite openssl@3 && brew install make ldid; }; brew list make ldid >/dev/null && command -v gmake && command -v ldid && gmake --version
 
       - name: Set PATH environment variables
         run: |
